@@ -1,0 +1,19 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/cinch-core",
+    "crates/cinch-sfx",
+    "crates/cinch-shell-ext",
+    "crates/cinch-app",
+]
+
+[workspace.package]
+version = "1.0.0"
+edition = "2024"
+authors = ["Cinch Project"]
+license = "MIT"
+description = "Cinch — Fast, effortless, clean-room Windows archive manager & CLI suite"
+
+[profile.release]
+opt-level = 3
+debug = "line-tables-only"

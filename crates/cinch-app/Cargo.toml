@@ -1,0 +1,34 @@
+[package]
+name = "cinch-app"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Cinch — Fast, effortless desktop archive manager and CLI"
+
+[[bin]]
+name = "cinch"
+path = "src/main.rs"
+
+[[bin]]
+name = "cinch-cli"
+path = "src/bin/cinch_cli.rs"
+
+[dependencies]
+cinch-core = { path = "../cinch-core" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+base64 = "0.22"
+tao = "0.38"
+wry = "0.58.2"
+rfd = "0.18"
+dirs = "6"
+chrono = { version = "0.4", features = ["serde"] }
+
+[target.'cfg(target_os = "windows")'.dependencies]
+windows = { version = "0.62", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Dwm",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_System_SystemInformation",
+] }
+windows-core = "0.62"

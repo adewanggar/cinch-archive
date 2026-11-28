@@ -1,0 +1,16 @@
+[package]
+name = "cinch-sfx"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Standalone Windows self-extracting (SFX) stub for Cinch archives"
+
+[[bin]]
+name = "cinch-sfx"
+path = "src/main.rs"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+zip = { version = "9", default-features = false, features = ["deflate-flate2-zlib-rs", "aes-crypto", "lzma", "xz", "bzip2"] }
+rfd = "0.18"

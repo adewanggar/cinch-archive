@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="daylight">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cinch — Archive Manager</title>
+  <style>/*__CINCH_STYLES__*/</style>
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Classic Native-Style Menubar -->
+    <header class="menubar" id="menubar" role="menubar">
+      <div class="brand-chip" title="Cinch 1.0 — Tie it tight. Make it a cinch.">
+        <img class="brand-img" src="__CINCH_ICON_DATA__" width="20" height="20" alt="Cinch" />
+        <span class="brand-name">Cinch</span>
+      </div>
+
+      <div class="menu-item" data-menu="file">
+        <button class="menu-trigger">File</button>
+        <div class="menu-dropdown">
+          <button data-action="open_archive"><span>Open archive...</span><kbd>Ctrl+O</kbd></button>
+          <button data-action="save_copy" data-archive-only><span>Save archive copy as...</span></button>
+          <button data-action="focus_drive"><span>Change drive</span><kbd>Ctrl+D</kbd></button>
+          <button data-action="passwords"><span>Set default password...</span><kbd>Ctrl+P</kbd></button>
+          <div class="menu-sep"></div>
+          <button data-action="new_folder" data-disk-only><span>New folder...</span></button>
+          <button data-action="copy_names"><span>Copy full names to clipboard</span></button>
+          <div class="menu-sep"></div>
+          <button data-action="select_all"><span>Select all</span><kbd>Ctrl+A</kbd></button>
+          <button data-action="select_group"><span>Select group...</span><kbd>Num +</kbd></button>
+          <button data-action="deselect_group"><span>Deselect group...</span><kbd>Num -</kbd></button>
+          <button data-action="invert_selection"><span>Invert selection</span><kbd>Num *</kbd></button>
+          <div class="menu-sep"></div>
+          <button data-action="exit_app"><span>Exit</span></button>
+        </div>
+      </div>
+
+      <div class="menu-item" data-menu="commands">
+        <button class="menu-trigger">Commands</button>
+        <div class="menu-dropdown">
+          <button data-action="add"><span>Add files to archive...</span><kbd>Alt+A</kbd></button>
+          <button data-action="extract_to"><span>Extract to specified folder...</span><kbd>Alt+E</kbd></button>
+          <button data-action="extract_here"><span>Extract without confirmation</span><kbd>Alt+W</kbd></button>
+          <button data-action="test"><span>Test archived files</span><kbd>Alt+T</kbd></button>
+          <div class="menu-sep"></div>
+          <button data-action="view"><span>View file</span><kbd>Alt+V</kbd></button>
+          <button data-action="delete"><span>Delete files</span><kbd>Del</kbd></button>
+          <button data-action="rename"><span>Rename file</span><kbd>F2</kbd></button>
+          <div class="menu-sep"></div>
+          <button data-action="comment" data-archive-only><span>Add / Edit archive comment</span><kbd>Alt+M</kbd></button>
+          <button data-action="protect"><span>Protect archive (Reed-Solomon)...</span><kbd>Alt+P</kbd></button>
+          <button data-action="lock" data-archive-only><span>Lock archive</span><kbd>Alt+L</kbd></button>
+        </div>
+      </div>
+
+      <div class="menu-item" data-menu="tools">
+        <button class="menu-trigger">Tools</button>
+        <div class="menu-dropdown">
+          <button data-action="wizard"><span>Wizard...</span></button>
+          <div class="menu-sep"></div>
+          <button data-action="convert"><span>Convert archives...</span><kbd>Alt+Q</kbd></button>
+          <button data-action="repair"><span>Repair archive...</span><kbd>Alt+R</kbd></button>
+          <button data-action="sfx"><span>Convert archive to SFX...</span><kbd>Alt+X</kbd></button>
+          <div class="menu-sep"></div>
+          <button data-action="find"><span>Find files...</span><kbd>F3</kbd></button>
+          <button data-action="info"><span>Show information</span><kbd>Alt+I</kbd></button>
+          <button data-action="report"><span>Generate report...</span><kbd>Alt+G</kbd></button>
+          <button data-action="benchmark"><span>Benchmark...</span><kbd>Alt+B</kbd></button>
+        </div>
+      </div>
+
+      <div class="menu-item" data-menu="favorites">
+        <button class="menu-trigger">Favorites</button>
+        <div class="menu-dropdown" id="favorites-menu">
+          <button data-action="add_favorite"><span>Add to favorites...</span><kbd>Ctrl+F</kbd></button>
+          <button data-action="organize_favorites"><span>Organize favorites...</span></button>
+          <div class="menu-sep"></div>
+          <div id="favorites-menu-items"></div>
+        </div>
+      </div>
+
+      <div class="menu-item" data-menu="options">
+        <button class="menu-trigger">Options</button>
+        <div class="menu-dropdown">
+          <button data-action="settings"><span>Settings...</span><kbd>Ctrl+S</kbd></button>
+          <button data-action="import_settings"><span>Import settings from file...</span></button>
+          <button data-action="export_settings"><span>Export settings to file...</span></button>
+          <div class="menu-sep"></div>
+          <button data-action="toggle_flat"><span>Flat folders view</span><kbd>Ctrl+H</kbd></button>
+          <button data-action="toggle_tree"><span>Show folder tree</span><kbd>Ctrl+T</kbd></button>
+          <button data-action="toggle_comment_pane"><span>Show archive comment pane</span></button>
+          <div class="menu-sep"></div>
+          <button data-action="theme_daylight"><span>Theme: Daylight Precision</span></button>
+          <button data-action="theme_obsidian"><span>Theme: Obsidian Forge (Dark)</span></button>
+          <button data-action="theme_heritage"><span>Theme: Classic Heritage</span></button>
+          <div class="menu-sep"></div>
+          <button data-action="view_log"><span>View log...</span><kbd>Ctrl+L</kbd></button>
+          <button data-action="clear_log"><span>Clear log</span></button>
+        </div>
+      </div>
+
+      <div class="menu-item" data-menu="help">
+        <button class="menu-trigger">Help</button>
+        <div class="menu-dropdown">
+          <button data-action="shortcuts_help"><span>Keyboard shortcuts &amp; CLI guide</span></button>
+          <div class="menu-sep"></div>
+          <button data-action="about"><span>About Cinch...</span></button>
+        </div>
+      </div>
+
+      <div class="menubar-right">
+        <button class="theme-pill" id="btn-theme-cycle" title="Switch Theme">
+          <span class="dot"></span>
+          <span id="theme-pill-label">Daylight</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Iconic Customizable Toolbar -->
+    <section class="toolbar" id="toolbar" aria-label="Primary actions"></section>
+
+    <!-- Navigation, Drive Switcher, Breadcrumb & Quick Filter -->
+    <section class="nav-strip">
+      <div class="nav-buttons">
+        <button class="icon-btn" id="btn-back" title="Back (Alt+Left)" disabled>
+          <svg viewBox="0 0 20 20" width="15" height="15"><path d="M12.5 4.5L7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="icon-btn" id="btn-forward" title="Forward (Alt+Right)" disabled>
+          <svg viewBox="0 0 20 20" width="15" height="15"><path d="M7.5 4.5L13 10l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="icon-btn" id="btn-up" title="Up one level (Backspace)">
+          <svg viewBox="0 0 20 20" width="15" height="15"><path d="M10 15.5V5m0 0L5.5 9.5M10 5l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="icon-btn" id="btn-refresh" title="Refresh (F5)">
+          <svg viewBox="0 0 20 20" width="15" height="15"><path d="M16 10a6 6 0 1 1-1.7-4.2M16 4v3.5h-3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+
+      <select id="drive-select" class="drive-select" title="Change Drive (Ctrl+D)"></select>
+
+      <div class="address-box">
+        <span class="mode-badge" id="mode-badge">DISK</span>
+        <input id="address-input" type="text" spellcheck="false" autocomplete="off" placeholder="Path or archive..." />
+        <div class="archive-flags" id="archive-flags"></div>
+      </div>
+
+      <div class="quick-filter">
+        <svg viewBox="0 0 20 20" width="14" height="14" class="filter-ico"><circle cx="9" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <input id="filter-input" type="text" placeholder="Filter view..." />
+        <button id="filter-clear" class="filter-clear hidden" title="Clear filter">&times;</button>
+      </div>
+    </section>
+
+    <!-- Main Workspace: Sidebar Tree + File List + Comment Drawer -->
+    <main class="workspace" id="workspace">
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-section">
+          <div class="sidebar-title">Favorites</div>
+          <div id="sidebar-favorites" class="tree-list"></div>
+        </div>
+        <div class="sidebar-section tree-grow">
+          <div class="sidebar-title">Folders &amp; Drives</div>
+          <div id="sidebar-tree" class="tree-list"></div>
+        </div>
+        <div class="sidebar-section">
+          <div class="sidebar-title">Recent Archives</div>
+          <div id="sidebar-recent" class="tree-list"></div>
+        </div>
+      </aside>
+      <div class="splitter" id="sidebar-splitter"></div>
+
+      <section class="list-stage" id="list-stage">
+        <div class="archive-banner hidden" id="archive-banner">
+          <div class="banner-left" id="banner-info"></div>
+          <div class="banner-actions">
+            <button class="mini-btn accent" data-action="extract_to">Extract To...</button>
+            <button class="mini-btn" data-action="extract_here">Extract Here</button>
+            <button class="mini-btn" data-action="test">Test</button>
+            <button class="mini-btn" data-action="info">Info</button>
+            <button class="mini-btn" id="btn-close-archive">Close Archive</button>
+          </div>
+        </div>
+
+        <div class="table-wrap" id="table-wrap" tabindex="0">
+          <table class="file-table" id="file-table">
+            <thead id="file-thead"></thead>
+            <tbody id="file-tbody"></tbody>
+          </table>
+          <div class="empty-state hidden" id="empty-state">
+            <div class="empty-icon">
+              <svg viewBox="0 0 48 48" width="44" height="44"><rect x="6" y="10" width="36" height="28" rx="4" fill="none" stroke="currentColor" stroke-width="2" opacity="0.5"/><path d="M18 24h12M24 18v12" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.5"/></svg>
+            </div>
+            <div class="empty-title" id="empty-title">Folder is empty</div>
+            <div class="empty-sub">Drag and drop files or archives here to open or compress.</div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="comment-drawer hidden" id="comment-drawer">
+        <div class="comment-header">
+          <span>Archive Comment</span>
+          <button class="mini-btn" data-action="comment">Edit</button>
+        </div>
+        <pre id="comment-body" class="comment-body"></pre>
+      </aside>
+    </main>
+
+    <!-- Status Bar -->
+    <footer class="statusbar" id="statusbar">
+      <div class="status-left">
+        <span id="status-selection">Ready</span>
+      </div>
+      <div class="status-center" id="status-totals"></div>
+      <div class="status-right">
+        <span class="status-pill hidden" id="pill-password" title="Default password is set (Ctrl+P)">Password Set</span>
+        <span class="status-pill hidden" id="pill-flat" title="Flat folders view active (Ctrl+H)">Flat View</span>
+        <span class="status-pill busy hidden" id="pill-busy"><span class="spinner"></span><span id="busy-text">Working...</span></span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Right-Click Context Menu -->
+  <div id="ctx-menu" class="ctx-menu hidden"></div>
+
+  <!-- Modal Backdrop & Container -->
+  <div id="modal-root" class="modal-root hidden" role="dialog" aria-modal="true"></div>
+
+  <!-- Live WinRAR-style Progress Modal -->
+  <div id="progress-root" class="modal-root hidden" role="dialog" aria-modal="true"></div>
+
+  <!-- Toast Stack -->
+  <div id="toast-root" class="toast-root"></div>
+
+  <script>/*__CINCH_SCRIPT__*/</script>
+</body>
+</html>
